@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Background Rounded Square -->
+  <rect width="240" height="240" rx="48" fill="#111827" />
+
+  <!-- Top Letter "K" -->
+  <path d="M84 34 H104 V64 L136 34 H162 L124 68 L164 104 H137 L104 74 V104 H84 Z" fill="#F9FAFB" />
+
+  <!-- Center Red Circle (Live Indicator) -->
+  <circle cx="120" cy="120" r="14" fill="#EF4444" />
+
+  <!-- Bottom Letter "K" (Inverted / Down Position) -->
+  <g transform="translate(240, 240) rotate(180)">
+    <path d="M84 34 H104 V64 L136 34 H162 L124 68 L164 104 H137 L104 74 V104 H84 Z" fill="#F9FAFB" />
+  </g>
+</svg>
