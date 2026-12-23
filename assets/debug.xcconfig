@@ -1,0 +1,17 @@
+// Debug.xcconfig
+#include "base.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.kstreaming.app.debug
+INFOPLIST_KEY_CFBundleDisplayName = KStreaming Dev
+
+// Build & Optimization
+ONLY_ACTIVE_ARCH = YES
+DEBUG_INFORMATION_FORMAT = dwarf
+ENABLE_TESTABILITY = YES
+GCC_OPTIMIZATION_LEVEL = 0
+SWIFT_OPTIMIZATION_LEVEL = -Onone
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG STREAMING_VERBOSE_LOGS
+
+// Development Endpoints (//$() escapes double slashes in xcconfig)
+KSTREAMING_API_BASE_URL = https:/$()/https://example.com
+KSTREAMING_RTMP_INGEST_URL = rtmps:/$()/https://example.com
