@@ -1,0 +1,45 @@
+// Base.xcconfig
+// Shared Xcode build settings for KStreaming
+
+// App Identity & Versioning
+PRODUCT_NAME = KStreaming
+PRODUCT_BUNDLE_IDENTIFIER = com.kstreaming.app
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// Deployment & Target Platforms
+SDKROOT = iphoneos
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTS_MACCATALYST = NO
+
+// Swift & Compiler Settings
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+// Linking & Media Frameworks
+OTHER_LDFLAGS = $(inherited) -framework AVFoundation -framework VideoToolbox -framework AudioToolbox -framework Network
+
+// Generated Info.plist Keys & Privacy Usage Descriptions
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = KStreaming
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.entertainment
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+
+// Camera, Microphone & Local Network Permissions for Live Streaming
+INFOPLIST_KEY_NSCameraUsageDescription = KStreaming requires camera access to capture and broadcast live video.
+INFOPLIST_KEY_NSMicrophoneUsageDescription = KStreaming requires microphone access to capture audio during live broadcasts.
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = KStreaming uses the local network to discover and stream to local media servers.
+
+// Background Audio & Streaming Capabilities
+INFOPLIST_KEY_UIBackgroundModes = audio fetch
+
+// Custom Streaming Environment Defaults
+KSTREAMING_API_BASE_URL = https:/$()/https://example.com
+KSTREAMING_RTMP_INGEST_URL = rtmps:/$()/https://example.com
