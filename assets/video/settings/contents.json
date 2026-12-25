@@ -1,0 +1,204 @@
+{
+  "app": "KStreaming",
+  "schemaVersion": "1.0.0",
+  "sections": [
+    {
+      "id": "destinations",
+      "title": "Destinations",
+      "footer": "Stream keys are stored securely in the iOS Keychain.",
+      "items": [
+        {
+          "key": "enableYouTube",
+          "label": "YouTube Live",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults",
+          "credential": {
+            "service": "youtube",
+            "label": "YouTube Stream Key",
+            "storage": "keychain",
+            "rtmpIngestDefault": "rtmp://https://youtube.com"
+          }
+        },
+        {
+          "key": "enableKick",
+          "label": "Kick",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults",
+          "credential": {
+            "service": "kick",
+            "label": "Kick Stream Key",
+            "storage": "keychain",
+            "rtmpIngestDefault": "rtmps://fa723fc1b171.global-contribute.live-video.net/app"
+          }
+        },
+        {
+          "key": "enableStreamlabs",
+          "label": "Streamlabs",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults",
+          "credential": {
+            "service": "streamlabs",
+            "label": "Streamlabs Key",
+            "storage": "keychain",
+            "rtmpIngestDefault": "rtmp://https://streamlabs.com"
+          }
+        },
+        {
+          "key": "showStreamKeys",
+          "label": "Reveal Stream Keys",
+          "type": "toggle",
+          "defaultValue": false,
+          "storage": "ephemeral"
+        }
+      ]
+    },
+    {
+      "id": "videoAndEncoder",
+      "title": "Video & Encoder",
+      "items": [
+        {
+          "key": "videoResolution",
+          "label": "Resolution",
+          "type": "picker",
+          "defaultValue": "720p",
+          "options": ["720p", "1080p", "1440p"],
+          "storage": "userDefaults"
+        },
+        {
+          "key": "frameRate",
+          "label": "Frame Rate",
+          "type": "segmentedPicker",
+          "defaultValue": 50,
+          "unit": "FPS",
+          "options":,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "videoBitrateKbps",
+          "label": "Video Bitrate",
+          "type": "slider",
+          "defaultValue": 4500,
+          "min": 1500,
+          "max": 10000,
+          "step": 250,
+          "unit": "kbps",
+          "storage": "userDefaults"
+        },
+        {
+          "key": "adaptiveBitrate",
+          "label": "Adaptive Bitrate",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "hardwareEncoder",
+          "label": "Hardware H.264/HEVC",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "items": [
+        {
+          "key": "audioBitrateKbps",
+          "label": "Audio Bitrate",
+          "type": "picker",
+          "defaultValue": 128,
+          "unit": "kbps",
+          "options":,
+          "storage": "userDefaults"
+        }
+      ]
+    },
+    {
+      "id": "chatAndOverlays",
+      "title": "Chat & Overlays",
+      "items": [
+        {
+          "key": "showLiveChatOverlay",
+          "label": "Live Chat Overlay",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "showMemberBadges",
+          "label": "Membership Badges",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "enableGoogleSlides",
+          "label": "Google Slides Source",
+          "type": "toggle",
+          "defaultValue": false,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "chatFontSize",
+          "label": "Chat Text Size",
+          "type": "slider",
+          "defaultValue": 14,
+          "min": 12,
+          "max": 22,
+          "step": 1,
+          "unit": "pt",
+          "storage": "userDefaults"
+        }
+      ]
+    },
+    {
+      "id": "deviceAndRecording",
+      "title": "Device & Recording",
+      "items": [
+        {
+          "key": "keepScreenAwake",
+          "label": "Keep Screen Awake",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "saveLocalRecording",
+          "label": "Save Local MP4 Backup",
+          "type": "toggle",
+          "defaultValue": false,
+          "storage": "userDefaults"
+        },
+        {
+          "key": "lowBatteryWarning",
+          "label": "Low Battery Alert (15%)",
+          "type": "toggle",
+          "defaultValue": true,
+          "storage": "userDefaults"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": null,
+      "items": [
+        {
+          "key": "resetAllSettings",
+          "label": "Reset All Settings",
+          "type": "destructiveAction",
+          "confirmation": {
+            "title": "Reset Settings?",
+            "message": "This restores video, audio, and overlay settings to defaults. Saved stream keys will remain in Keychain.",
+            "confirmLabel": "Reset",
+            "cancelLabel": "Cancel"
+          }
+        }
+      ]
+    }
+  ]
+}
